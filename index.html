@@ -30,6 +30,17 @@ button{cursor:pointer;color:inherit;font:inherit}
 #entrega .support{animation-delay:.25s}
 #entrega #gift{animation-delay:.36s}
 #entrega .cake-photo{animation:greeting .9s .2s ease-out both}
+#entrega .eyebrow{font-size:.58rem;font-weight:650;letter-spacing:.21em}
+#entrega h1{font-size:clamp(2rem,8vw,3.3rem);font-style:italic;letter-spacing:-.035em;line-height:1.12;color:#7d344d}
+#entrega h1 span{display:inline-block;animation:name-float 5.5s .8s ease-in-out infinite}
+#entrega .birthday-title{font-size:clamp(1.9rem,8.65vw,3.4rem);font-weight:600;font-style:normal;line-height:1.1;letter-spacing:-.04em}
+.birthday-title span{display:inline-block;color:#7d344d;animation:birthday-float 5.8s ease-in-out infinite}
+@supports (background-clip:text){
+  .birthday-title span{background:linear-gradient(105deg,#6f2a44 24%,#843951 41%,#c08946 50%,#843951 58%,#6f2a44 78%);background-size:265% 100%;background-position:100% 50%;background-clip:text;color:transparent;animation:birthday-float 5.8s ease-in-out infinite,birthday-shine 5.8s ease-in-out infinite}
+}
+@keyframes name-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes birthday-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes birthday-shine{0%,20%{background-position:100% 50%}72%,100%{background-position:0 50%}}
 @keyframes greeting{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 .action:hover{background:#65253e}button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 
@@ -60,9 +71,9 @@ button{cursor:pointer;color:inherit;font:inherit}
 <main class="stage">
 <div id="confetti" aria-hidden="true"></div>
 <section class="scene" id="entrega" aria-labelledby="nome">
-<p class="eyebrow">Uma lembrança boa</p>
-<h1 id="nome" tabindex="-1">Ana Jamily</h1>
-<p class="lead">Feliz aniversário!</p>
+<p class="eyebrow">Para o teu dia</p>
+<h1 id="nome" tabindex="-1"><span>Ana Jamily</span></h1>
+<p class="lead birthday-title"><span>Feliz aniversário!</span></p>
 <p class="support">Ainda bem que a gente deu match.</p>
 <canvas id="cake" class="cake-photo" width="800" height="760" tabindex="0" role="img" aria-label="Bolo 3D com cobertura. Arraste ou use as setas para girar."></canvas>
 <figure id="cake-fallback" hidden class="cake-photo" tabindex="0" aria-label="Bolo de aniversário. Arraste ou use as setas para girar.">
