@@ -32,17 +32,14 @@ button{cursor:pointer;color:inherit;font:inherit}
 #entrega .eyebrow{font-size:.58rem;font-weight:650;letter-spacing:.21em}
 #entrega{--light-x:50%;--light-y:24%;isolation:isolate}
 #entrega::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 29% at var(--light-x) var(--light-y),#fffaf0 0%,#ffe5bb66 28%,#f2bbc727 49%,transparent 88%);animation:ambient-light 8s ease-in-out infinite}
-#entrega h1{width:100%;display:flex;justify-content:center;gap:.22em;perspective:680px;white-space:nowrap;font-family:Baskerville,"Palatino Linotype",Georgia,serif;font-size:clamp(2.35rem,13vw,4.8rem);font-style:italic;font-weight:600;letter-spacing:-.045em;line-height:1.1;color:#652944}
-.name-word{display:inline-flex;transform-style:preserve-3d}
-.name-letter{display:inline-block;transform-origin:50% 68%;animation:letter-wave 5.6s cubic-bezier(.24,.72,.3,1) infinite;animation-delay:calc(.25s + var(--letter) * .10s)}
-.name-letter>span{display:block;padding:0 .032em;color:#652944}
+#entrega h1{width:100%;padding:.08em .1em .15em;font-family:Baskerville,"Palatino Linotype",Georgia,serif;font-size:clamp(1.6rem,12vw,4.55rem);font-style:italic;font-weight:400;letter-spacing:-.025em;line-height:1.22;color:#652944;overflow:visible}
+#entrega h1 span{display:inline;padding:0 .055em;color:#652944}
 @supports (background-clip:text){
-  .name-letter>span{background:linear-gradient(108deg,#4c1c35 0%,#78314e 34%,#ba7771 44%,#e9bb82 50%,#813953 57%,#56213d 71%);background-size:320% 100%;background-position:100% 50%;background-clip:text;color:transparent;filter:drop-shadow(0 .035em .02em #702c3d22);animation:foil-sweep 5.6s ease-in-out infinite;animation-delay:calc(.25s + var(--letter) * .10s)}
+  #entrega h1 span{background:linear-gradient(110deg,#652944 28%,#652944 43%,#ad7951 50%,#652944 58%,#652944 72%);background-size:290% 100%;background-clip:text;color:transparent;animation:name-reflection 3s .7s ease-out 1 both}
 }
-@keyframes letter-wave{0%,32%,100%{transform:translate3d(0,0,0) rotateX(0deg)}13%{transform:translate3d(0,-.095em,14px) rotateX(-13deg) rotateZ(-3deg)}22%{transform:translate3d(0,.018em,2px) rotateX(4deg)}}
-@keyframes foil-sweep{0%,5%{background-position:100% 50%}30%,100%{background-position:0 50%}}
+@keyframes name-reflection{from{background-position:100% 50%}to{background-position:0 50%}}
 @keyframes ambient-light{0%,100%{opacity:.64}50%{opacity:1}}
-#entrega .birthday-title{font-size:clamp(1.9rem,8.65vw,3.4rem);font-weight:600;font-style:normal;line-height:1.1;letter-spacing:-.04em}
+#entrega .birthday-title{margin-top:clamp(12px,3.5vw,21px);font-size:clamp(1.9rem,8.65vw,3.4rem);font-weight:600;font-style:normal;line-height:1.1;letter-spacing:-.04em}
 .birthday-title span{display:inline-block;color:#7d344d;animation:birthday-float 5.8s ease-in-out infinite}
 @supports (background-clip:text){
   .birthday-title span{background:linear-gradient(105deg,#6f2a44 24%,#843951 41%,#c08946 50%,#843951 58%,#6f2a44 78%);background-size:265% 100%;background-position:100% 50%;background-clip:text;color:transparent;animation:birthday-float 5.8s ease-in-out infinite,birthday-shine 5.8s ease-in-out infinite}
@@ -80,7 +77,7 @@ button{cursor:pointer;color:inherit;font:inherit}
 <div id="confetti" aria-hidden="true"></div>
 <section class="scene" id="entrega" aria-labelledby="nome">
 <p class="eyebrow">Para o teu dia</p>
-<h1 id="nome" tabindex="-1" aria-label="Ana Jamily"><span class="name-word" aria-hidden="true"><span class="name-letter" style="--letter:0"><span>A</span></span><span class="name-letter" style="--letter:1"><span>n</span></span><span class="name-letter" style="--letter:2"><span>a</span></span></span> <span class="name-word" aria-hidden="true"><span class="name-letter" style="--letter:3"><span>J</span></span><span class="name-letter" style="--letter:4"><span>a</span></span><span class="name-letter" style="--letter:5"><span>m</span></span><span class="name-letter" style="--letter:6"><span>i</span></span><span class="name-letter" style="--letter:7"><span>l</span></span><span class="name-letter" style="--letter:8"><span>y</span></span></span></h1>
+<h1 id="nome" tabindex="-1"><span>Ana Jamily</span></h1>
 <p class="lead birthday-title"><span>Feliz aniversário!</span></p>
 <canvas id="cake" class="cake-photo" width="800" height="760" tabindex="0" role="img" aria-label="Bolo 3D com cobertura. Arraste ou use as setas para girar."></canvas>
 <figure id="cake-fallback" hidden class="cake-photo" tabindex="0" aria-label="Bolo de aniversário. Arraste ou use as setas para girar.">
